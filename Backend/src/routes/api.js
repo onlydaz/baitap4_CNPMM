@@ -3,10 +3,6 @@ const { createUser, handleLogin, getUser, getAccount, forgotPassword, resetPassw
 const auth = require('../middleware/auth');
 const delay = require('../middleware/delay');
 
-// Import new routes
-const categoryRoutes = require('./category');
-const productRoutes = require('./product');
-
 const routerAPI = express.Router();
 
 // Public routes (no auth required)
@@ -15,9 +11,6 @@ routerAPI.post("/login", handleLogin);
 routerAPI.post("/forgot-password", forgotPassword);
 routerAPI.post("/reset-password", resetPassword);
 
-// Use category and product routes
-routerAPI.use("/categories", categoryRoutes);
-routerAPI.use("/products", productRoutes);
 
 // Protected routes (auth required)
 routerAPI.use(auth);
